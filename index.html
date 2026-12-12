@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitation Royale — Faty &amp; Youssou (M. &amp; Mme Lô) | 19 Décembre 2026</title>
+  <meta name="description" content="Invitation Royale au Henné Time de Faty & Youssou (M. & Mme Lô) — Samedi 19 Décembre 2026 à 19h00 à la Buvette Khadim, Kaolack." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="envelope-locked">
+  <!-- Subtle Floating Gold Dust Canvas -->
+  <canvas id="gold-particles" aria-hidden="true"></canvas>
+
+  <!-- ROYAL ENVELOPE INTRO OVERLAY -->
+  <div id="envelope-gate" class="envelope-gate" role="dialog" aria-modal="true" aria-label="Lettre d'invitation royale">
+    <div class="gate-backdrop"></div>
+    <div class="envelope-stage">
+      <div class="envelope-aura" aria-hidden="true"></div>
+      <p class="gate-preface">Vous avez reçu une missive royale</p>
+
+      <div id="royal-envelope" class="royal-envelope" tabindex="0" role="button" aria-label="Cliquer pour déplier et ouvrir l'invitation royale">
+        <div class="envelope-sheen" aria-hidden="true"></div>
+        <!-- Back & Inner Letter Card -->
+        <div class="envelope-back"></div>
+        <div class="letter-sheet">
+          <div class="letter-border">
+            <span class="letter-kicker">Réception &amp; Henné Royal</span>
+            <span class="letter-monogram">F &amp; Y</span>
+            <h2 class="letter-title">Faty &amp; Youssou</h2>
+            <p class="letter-couple-family">M. &amp; Mme Lô</p>
+            <p class="letter-meta">19 Décembre 2026 • 19h00</p>
+            <p class="letter-place">Buvette Khadim, Kaolack</p>
+          </div>
+        </div>
+
+        <!-- Envelope Pockets -->
+        <div class="envelope-left"></div>
+        <div class="envelope-right"></div>
+        <div class="envelope-bottom"></div>
+
+        <!-- Top Flap -->
+        <div class="envelope-flap">
+          <div class="flap-trim"></div>
+        </div>
+
+        <!-- Gold Wax Seal with Initials F & Y -->
+        <div class="wax-seal" aria-hidden="true">
+          <div class="wax-seal-inner">
+            <svg viewBox="0 0 64 36" class="seal-crown-svg">
+              <path d="M12 30 L8 12 L22 20 L32 6 L42 20 L56 12 L52 30 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            </svg>
+            <span class="seal-initials">F &amp; Y</span>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="open-letter-btn" class="open-letter-btn">
+        <span class="btn-shimmer"></span>
+        <span>Cliquer pour déplier la lettre</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Royal Navigation -->
+  <header class="royal-nav" id="navbar">
+    <div class="nav-inner">
+      <a href="#accueil" class="nav-brand">
+        <svg viewBox="0 0 36 24" class="nav-crown-svg" aria-hidden="true">
+          <path d="M4 20 L2 7 L11 13 L18 3 L25 13 L34 7 L32 20 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <span>Henné Time</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#accueil">Invitation</a>
+        <a href="#couple">Les Mariés</a>
+        <a href="#ceremonie">Cérémonie</a>
+        <a href="#lieu">Localisation</a>
+        <a href="tel:+221789565778" class="nav-cta">78 956 57 78</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="accueil" class="hero-section">
+      <div class="hero-frame">
+        <!-- Corner Ornaments -->
+        <svg class="corner corner-tl" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M4,96 L4,20 Q4,4 20,4 L96,4 M14,76 L14,24 Q14,14 24,14 L76,14" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="24" cy="24" r="3" fill="currentColor"/>
+        </svg>
+        <svg class="corner corner-tr" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M4,96 L4,20 Q4,4 20,4 L96,4 M14,76 L14,24 Q14,14 24,14 L76,14" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="24" cy="24" r="3" fill="currentColor"/>
+        </svg>
+        <svg class="corner corner-bl" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M4,96 L4,20 Q4,4 20,4 L96,4 M14,76 L14,24 Q14,14 24,14 L76,14" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="24" cy="24" r="3" fill="currentColor"/>
+        </svg>
+        <svg class="corner corner-br" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M4,96 L4,20 Q4,4 20,4 L96,4 M14,76 L14,24 Q14,14 24,14 L76,14" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="24" cy="24" r="3" fill="currentColor"/>
+        </svg>
+
+        <div class="hero-content">
+          <div class="royal-crest" aria-hidden="true">
+            <svg viewBox="0 0 120 70" class="crest-svg">
+              <path d="M18,52 L10,22 L34,36 L60,12 L86,36 L110,22 L102,52 Z" fill="none" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M18,58 L102,58" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="10" cy="19" r="3.5" fill="url(#goldGrad)"/>
+              <circle cx="60" cy="9" r="4.5" fill="url(#goldGrad)"/>
+              <circle cx="110" cy="19" r="3.5" fill="url(#goldGrad)"/>
+              <defs>
+                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F7E59D"/>
+                  <stop offset="50%" stop-color="#D4AF37"/>
+                  <stop offset="100%" stop-color="#9A7218"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <p class="eyebrow">Bismillah Ar-Rahman Ar-Rahim • M. &amp; Mme Lô</p>
+          <h1 class="hero-title">
+            <span class="title-script">Faty &amp; Youssou — Henné Time</span>
+            <span class="title-main">M. &amp; Mme Lô</span>
+          </h1>
+          <p class="hero-subtitle">
+            En ce jour d'allégresse où la grande réception rencontre la grâce du rituel sacré du Henné, les familles ont l'immense honneur de vous convier à célébrer l'union royale de <strong>Faty &amp; Youssou</strong> dans la joie, l'élégance et les bénédictions.
+          </p>
+
+          <div class="gold-divider" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24" class="divider-ornament">
+              <path d="M12 2 L16 12 L12 22 L8 12 Z" fill="currentColor"/>
+            </svg>
+            <span></span>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="highlight-pill">
+              <span class="pill-label">Date Royale</span>
+              <span class="pill-value">19 Décembre 2026</span>
+            </div>
+            <div class="highlight-pill">
+              <span class="pill-label">Heure d'Accueil</span>
+              <span class="pill-value">19h00 Précises</span>
+            </div>
+            <div class="highlight-pill">
+              <span class="pill-label">Lieu de Réception</span>
+              <span class="pill-value">Buvette Khadim, Kaolack</span>
+            </div>
+          </div>
+
+          <!-- Countdown -->
+          <div class="countdown-wrapper" aria-label="Compte à rebours jusqu'à la cérémonie">
+            <p class="countdown-title">Compte à rebours avant le grand soir</p>
+            <div class="countdown-grid" id="countdown">
+              <div class="cd-box">
+                <span class="cd-num" id="cd-days">00</span>
+                <span class="cd-label">Jours</span>
+              </div>
+              <div class="cd-box">
+                <span class="cd-num" id="cd-hours">00</span>
+                <span class="cd-label">Heures</span>
+              </div>
+              <div class="cd-box">
+                <span class="cd-num" id="cd-mins">00</span>
+                <span class="cd-label">Minutes</span>
+              </div>
+              <div class="cd-box">
+                <span class="cd-num" id="cd-secs">00</span>
+                <span class="cd-label">Secondes</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#lieu" class="btn btn-gold">Voir la carte &amp; l'itinéraire</a>
+            <button type="button" id="add-calendar-btn" class="btn btn-outline">
+              Ajouter au calendrier
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POETIC WELCOME & COUPLE GALLERY SECTION -->
+    <section id="couple" class="section-ivory">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">L'Union Royale • M. &amp; Mme Lô</p>
+          <h2 class="section-title">Faty &amp; Youssou</h2>
+          <p class="section-desc">
+            « Et parmi Ses signes Il a créé de vous, pour vous, des épouses pour que vous viviez en tranquillité avec elles et Il a mis entre vous de l'affection et de la bonté. »
+          </p>
+          <p class="section-prose">
+            Deux cœurs unis par le destin, prêts à écrire les plus belles pages de leur histoire devant leurs proches et leurs aînés. Votre présence illuminera cette nuit de henné et scellera ces instants d'une joie inoubliable.
+          </p>
+        </div>
+
+        <div class="couple-grid">
+          <figure class="royal-portrait reveal" data-lightbox="assets/couple-1.jpg">
+            <div class="portrait-frame">
+              <img src="assets/couple-1.jpg" alt="Portrait royal du couple en soirée" loading="lazy" />
+              <div class="portrait-overlay">
+                <span>Agrandir le portrait</span>
+              </div>
+            </div>
+            <figcaption class="portrait-caption">
+              <span class="caption-line"></span>
+              <span>Éclat &amp; Complicité</span>
+              <span class="caption-line"></span>
+            </figcaption>
+          </figure>
+
+          <figure class="royal-portrait reveal" data-lightbox="assets/couple-2.jpg">
+            <div class="portrait-frame">
+              <img src="assets/couple-2.jpg" alt="Portrait du couple sous le soleil" loading="lazy" />
+              <div class="portrait-overlay">
+                <span>Agrandir le portrait</span>
+              </div>
+            </div>
+            <figcaption class="portrait-caption">
+              <span class="caption-line"></span>
+              <span>Ensemble pour la vie</span>
+              <span class="caption-line"></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CEREMONY DETAILS & TIMELINE -->
+    <section id="ceremonie" class="section-royal-dark">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker light">Le Protocole du Grand Jour</p>
+          <h2 class="section-title light">Réception &amp; Henné Time</h2>
+          <p class="section-desc light">
+            Un seul jour d'exception réunissant l'accueil de la réception royale et la magie du henné traditionnel, entre élégance, parfums d'encens et bénédictions.
+          </p>
+        </div>
+
+        <div class="details-cards">
+          <article class="detail-card reveal">
+            <div class="detail-svg-wrap" aria-hidden="true">
+              <svg viewBox="0 0 48 48" class="royal-icon">
+                <rect x="8" y="10" width="32" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M8 19 L40 19 M16 6 L16 13 M32 6 L32 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="24" cy="29" r="3.5" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3>Jour de Réception</h3>
+            <p class="detail-main">Samedi 19 Décembre 2026</p>
+            <p class="detail-sub">Accueil des convives dès 19h00 précises</p>
+          </article>
+
+          <article class="detail-card reveal">
+            <div class="detail-svg-wrap" aria-hidden="true">
+              <svg viewBox="0 0 48 48" class="royal-icon">
+                <path d="M24 6 C16 6 10 12.2 10 20 C10 30.5 24 42 24 42 C24 42 38 30.5 38 20 C38 12.2 32 6 24 6 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                <circle cx="24" cy="20" r="5" fill="none" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <h3>Palais de Réception</h3>
+            <p class="detail-main">Buvette Khadim</p>
+            <p class="detail-sub">Kaolack, Sénégal</p>
+          </article>
+
+          <article class="detail-card reveal">
+            <div class="detail-svg-wrap" aria-hidden="true">
+              <svg viewBox="0 0 48 48" class="royal-icon">
+                <path d="M10 34 L7 16 L17 24 L24 11 L31 24 L41 16 L38 34 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M12 39 L36 39" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Code Vestimentaire</h3>
+            <p class="detail-main">Éclat Or &amp; Marron Doux</p>
+            <p class="detail-sub">Tenue Royale en Or, Champagne, Marron Glacé ou Ivoire</p>
+          </article>
+        </div>
+
+        <div class="timeline reveal">
+          <div class="timeline-item">
+            <span class="time-badge">19h00</span>
+            <div class="time-body">
+              <h4>Ouverture de la Réception &amp; Accueil Royal</h4>
+              <p>Réception des invités d'honneur dans une ambiance majestueuse, accompagnée de rafraîchissements, de sourires et de parfums d'encens.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="time-badge">20h00</span>
+            <div class="time-body">
+              <h4>Entrée des Mariés &amp; Cérémonie du Henné</h4>
+              <p>Arrivée triomphale du couple pour le rituel sacré du henné, porté par les chants traditionnels, les youyous et les prières de bonheur.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="time-badge">21h30</span>
+            <div class="time-body">
+              <h4>Dîner de Réception &amp; Grande Célébration</h4>
+              <p>Partage du festin royal, portraits souvenirs et soirée festive pour célébrer ce jour unique jusqu'aux douces heures de la nuit.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATION & INTERACTIVE MAP SECTION -->
+    <section id="lieu" class="section-ivory">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">Itinéraire &amp; Contact</p>
+          <h2 class="section-title">Buvette Khadim — Kaolack</h2>
+          <p class="section-desc">
+            Retrouvez ci-dessous la localisation exacte du lieu de la cérémonie. Notre équipe se tient à votre écoute pour vous guider.
+          </p>
+        </div>
+
+        <div class="location-grid reveal">
+          <div class="location-details-card">
+            <div class="seal-badge-inline">
+              <span class="seal-top">KAOLACK • SÉNÉGAL</span>
+              <span class="seal-mid">19 Décembre 2026</span>
+              <span class="seal-bot">À partir de 19h00</span>
+            </div>
+
+            <p class="location-prose">
+              Votre présence auprès de nous en ce jour béni est le plus précieux des présents. Pour toute information complémentaire ou besoin d'orientation vers la <strong>Buvette Khadim</strong>, n'hésitez pas à nous joindre directement.
+            </p>
+
+            <div class="contact-strip">
+              <span class="contact-label">Numéro pour joindre</span>
+              <a href="tel:+221789565778" class="contact-phone">78 956 57 78</a>
+            </div>
+
+            <div class="location-buttons">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Buvette+Khadim,+Kaolack,+Senegal"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-royal"
+              >
+                Ouvrir l'itinéraire Google Maps
+              </a>
+              <a href="tel:+221789565778" class="btn btn-gold-outline">
+                Appeler le 78 956 57 78
+              </a>
+            </div>
+          </div>
+
+          <div class="map-frame-wrapper">
+            <div class="map-gold-frame">
+              <iframe
+                title="Carte de localisation — Buvette Khadim, Kaolack"
+                src="https://maps.google.com/maps?q=Buvette%20Khadim,%20Kaolack,%20Senegal&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="map-caption">Position : Buvette Khadim, Kaolack</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="royal-footer">
+    <div class="container">
+      <div class="footer-ornament" aria-hidden="true">
+        <svg viewBox="0 0 48 28" class="footer-crown-svg">
+          <path d="M6 23 L3 8 L15 16 L24 4 L33 16 L45 8 L42 23 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <p class="footer-title">Faty &amp; Youssou (M. &amp; Mme Lô) • Henné Time • 19 Décembre 2026 • 19h00</p>
+      <p class="footer-sub">Buvette Khadim, Kaolack — Numéro pour joindre : <a href="tel:+221789565778">78 956 57 78</a></p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog" aria-label="Aperçu de la photo">
+    <button type="button" class="lightbox-close" aria-label="Fermer">&times;</button>
+    <img id="lightbox-img" src="" alt="Photo des mariés en grand format" />
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
