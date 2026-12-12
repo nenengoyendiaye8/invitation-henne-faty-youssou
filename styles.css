@@ -1,18 +1,18 @@
 :root {
-  --bg-royal: #ffffff;
-  --bg-royal-deep: #8b6914;
-  --bg-royal-mid: #fcf9f0;
-  --bg-ivory: #ffffff;
-  --bg-ivory-card: #fffdf7;
-  --gold-light: #f3d26b;
-  --gold: #c99e2c;
-  --gold-dark: #8b6914;
-  --text-dark: #2c2419;
-  --text-muted: #6c5d48;
-  --text-light: #2c2419;
-  --text-light-muted: #6c5d48;
-  --border-gold: rgba(201, 158, 44, 0.45);
-  --shadow-royal: 0 22px 55px rgba(139, 105, 20, 0.14);
+  --bg-royal: #2d1f19;
+  --bg-royal-deep: #3d2a22;
+  --bg-royal-mid: #4d362c;
+  --bg-ivory: #fcf8f0;
+  --bg-ivory-card: #fffdf9;
+  --gold-light: #ffe799;
+  --gold: #ebc044;
+  --gold-dark: #b8881e;
+  --text-dark: #33221a;
+  --text-muted: #6e574d;
+  --text-light: #fdf7eb;
+  --text-light-muted: #e6d7c3;
+  --border-gold: rgba(235, 192, 68, 0.58);
+  --shadow-royal: 0 24px 60px rgba(24, 15, 11, 0.42);
 }
 
 *,
@@ -77,8 +77,9 @@ body.envelope-locked {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 38%, rgba(212, 175, 55, 0.22), transparent 60%),
-    linear-gradient(155deg, #ffffff 0%, #fcf7e8 50%, #ffffff 100%);
+    radial-gradient(circle at 50% 38%, rgba(235, 192, 68, 0.28), transparent 58%),
+    radial-gradient(circle at 20% 80%, rgba(120, 86, 68, 0.35), transparent 55%),
+    linear-gradient(155deg, #241813 0%, #3d2a22 50%, #241813 100%);
 }
 
 .envelope-stage {
@@ -118,9 +119,9 @@ body.envelope-locked {
   font-size: 0.8rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--gold-dark);
+  color: var(--gold-light);
   text-align: center;
-  text-shadow: 0 2px 12px rgba(201, 158, 44, 0.25);
+  text-shadow: 0 2px 14px rgba(235, 192, 68, 0.45);
   animation: fadeSlideDown 0.9s ease both, prefaceGlow 3.2s ease-in-out infinite;
 }
 
@@ -172,8 +173,8 @@ body.envelope-locked {
 .envelope-back {
   position: absolute;
   inset: 0;
-  background: linear-gradient(145deg, #fffdf8, #f7eed6);
-  border: 1.5px solid var(--gold);
+  background: linear-gradient(145deg, #4b342b, #2f1f19);
+  border: 1.5px solid var(--gold-light);
   border-radius: 6px;
 }
 
@@ -269,21 +270,21 @@ body.envelope-locked {
 }
 
 .envelope-left {
-  background: linear-gradient(135deg, #ffffff 0%, #f8f1dd 100%);
+  background: linear-gradient(135deg, #543b31 0%, #3a2720 100%);
   clip-path: polygon(0 0, 52% 52%, 0 100%);
   border-left: 1.5px solid var(--gold);
 }
 
 .envelope-right {
-  background: linear-gradient(225deg, #ffffff 0%, #f8f1dd 100%);
+  background: linear-gradient(225deg, #543b31 0%, #3a2720 100%);
   clip-path: polygon(100% 0, 48% 52%, 100% 100%);
   border-right: 1.5px solid var(--gold);
 }
 
 .envelope-bottom {
-  background: linear-gradient(180deg, #fffdf6 0%, #f3e8ca 100%);
+  background: linear-gradient(180deg, #473128 0%, #32211b 100%);
   clip-path: polygon(0 100%, 50% 46%, 100% 100%);
-  border-bottom: 1.5px solid var(--gold);
+  border-bottom: 1.5px solid var(--gold-light);
 }
 
 /* Top Flap */
@@ -297,9 +298,9 @@ body.envelope-locked {
   transform-origin: top center;
   transform-style: preserve-3d;
   transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-  background: linear-gradient(180deg, #ffffff 0%, #f6ecd0 100%);
+  background: linear-gradient(180deg, #5d4237 0%, #3d2a22 100%);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
-  border-top: 1.5px solid var(--gold);
+  border-top: 1.5px solid var(--gold-light);
 }
 
 .flap-trim {
@@ -407,7 +408,7 @@ body.envelope-locked {
   left: 0;
   right: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(45, 31, 25, 0.85);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-gold);
 }
@@ -429,7 +430,7 @@ body.envelope-locked {
   font-family: 'Cinzel Decorative', serif;
   font-size: 1.15rem;
   font-weight: 700;
-  color: var(--gold-dark);
+  color: var(--gold-light);
   text-decoration: none;
   letter-spacing: 0.06em;
 }
@@ -456,15 +457,14 @@ body.envelope-locked {
 }
 
 .nav-links a:hover {
-  color: var(--gold-dark);
+  color: var(--gold-light);
 }
 
 .nav-cta {
   padding: 0.45rem 1rem;
   border: 1px solid var(--gold);
   border-radius: 999px;
-  color: var(--gold-dark) !important;
-  font-weight: 600;
+  color: var(--gold-light) !important;
 }
 
 .nav-cta:hover {
@@ -484,8 +484,9 @@ body.envelope-locked {
   justify-content: center;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.2), transparent 55%),
-    linear-gradient(160deg, #ffffff 0%, #fcf7e8 52%, #ffffff 100%);
+    radial-gradient(circle at 50% 20%, rgba(235, 192, 68, 0.28), transparent 55%),
+    radial-gradient(circle at 15% 85%, rgba(125, 89, 71, 0.35), transparent 52%),
+    linear-gradient(160deg, #271a15 0%, #443027 52%, #271a15 100%);
 }
 
 .hero-section::before {
@@ -494,7 +495,7 @@ body.envelope-locked {
   width: 680px;
   height: 680px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.16) 0%, transparent 65%);
+  background: radial-gradient(circle, rgba(255, 224, 130, 0.2) 0%, transparent 65%);
   animation: auraPulse 7s ease-in-out infinite;
   pointer-events: none;
 }
@@ -505,8 +506,8 @@ body.envelope-locked {
   width: 100%;
   padding: 2.5rem 2.25rem;
   border: 1.5px solid var(--gold);
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: var(--shadow-royal), inset 0 0 40px rgba(212, 175, 55, 0.08);
+  background: rgba(45, 31, 25, 0.72);
+  box-shadow: var(--shadow-royal), 0 0 36px rgba(235, 192, 68, 0.14), inset 0 0 45px rgba(235, 192, 68, 0.1);
   text-align: center;
 }
 
@@ -554,9 +555,8 @@ body.hero-animate .hero-actions { animation: staggerFadeUp 0.8s ease 1.15s both;
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.24em;
-  color: var(--gold-dark);
+  color: var(--gold-light);
   margin-bottom: 0.85rem;
-  font-weight: 600;
 }
 
 .hero-title {
@@ -569,9 +569,9 @@ body.hero-animate .hero-actions { animation: staggerFadeUp 0.8s ease 1.15s both;
 .title-script {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
-  font-weight: 600;
+  font-weight: 500;
   font-size: clamp(1.5rem, 3vw, 2.1rem);
-  color: var(--gold-dark);
+  color: var(--gold-light);
 }
 
 .title-main {
@@ -579,7 +579,7 @@ body.hero-animate .hero-actions { animation: staggerFadeUp 0.8s ease 1.15s both;
   font-weight: 700;
   font-size: clamp(2.4rem, 6vw, 4.35rem);
   line-height: 1.1;
-  background: linear-gradient(110deg, #9c7418 0%, #e5be49 32%, #8b6914 55%, #d4af37 82%, #8b6914 100%);
+  background: linear-gradient(110deg, #d4af37 0%, #fff4c7 28%, #d4af37 52%, #9e7316 78%, #f7e59d 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -688,7 +688,7 @@ body.hero-animate .hero-actions { animation: staggerFadeUp 0.8s ease 1.15s both;
   font-family: 'Cinzel', serif;
   font-size: 1.9rem;
   font-weight: 700;
-  color: var(--gold-dark);
+  color: var(--gold-light);
   line-height: 1.1;
 }
 
@@ -737,18 +737,18 @@ body.hero-animate .hero-actions { animation: staggerFadeUp 0.8s ease 1.15s both;
 
 .btn-outline {
   background: transparent;
-  color: var(--gold-dark);
-  border: 1.5px solid var(--gold);
+  color: var(--gold-light);
+  border: 1px solid var(--gold);
 }
 
 .btn-outline:hover {
-  background: rgba(201, 158, 44, 0.1);
+  background: rgba(212, 175, 55, 0.12);
 }
 
 .btn-royal {
-  background: linear-gradient(135deg, #f3dc8c 0%, #d4af37 55%, #a57b1b 100%);
-  color: #1c1308;
-  border: none;
+  background: var(--bg-royal-deep);
+  color: var(--gold-light);
+  border: 1px solid var(--gold-dark);
 }
 
 .btn-gold-outline {
@@ -772,61 +772,14 @@ body.hero-animate .hero-actions { animation: staggerFadeUp 0.8s ease 1.15s both;
   padding: 5.5rem 0;
 }
 
-/* QR Code Royal Middle Section */
-.section-royal-white-gold {
+.section-royal-dark {
   position: relative;
   z-index: 2;
-  background: linear-gradient(180deg, #fcf8ec 0%, #ffffff 50%, #fcf8ec 100%);
+  background: linear-gradient(180deg, #2d1f19 0%, #443027 50%, #2d1f19 100%);
+  color: var(--text-light);
   padding: 5.5rem 0;
-  border-top: 1.5px solid var(--border-gold);
-  border-bottom: 1.5px solid var(--border-gold);
-}
-
-.qr-royal-card {
-  max-width: 660px;
-  margin: 0 auto;
-  padding: 3rem 2rem;
-  background: #ffffff;
-  border: 1.5px solid var(--gold);
-  box-shadow: var(--shadow-royal), inset 0 0 36px rgba(201, 158, 44, 0.08);
-  text-align: center;
-}
-
-.qr-frame-outer {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.9rem;
-  margin: 1.75rem auto 2rem;
-  padding: 1.35rem;
-  background: #fffdf7;
-  border: 2px solid var(--gold);
-  box-shadow: 0 14px 35px rgba(139, 105, 20, 0.14);
-}
-
-.qr-frame-inner {
-  padding: 0.75rem;
-  background: #ffffff;
-  border: 1px dashed var(--gold-dark);
-}
-
-.qr-image {
-  display: block;
-  width: 230px;
-  height: 230px;
-}
-
-.qr-monogram {
-  font-family: 'Cinzel Decorative', serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--gold-dark);
-}
-
-.qr-actions {
-  display: flex;
-  justify-content: center;
+  border-top: 1.5px solid var(--gold);
+  border-bottom: 1.5px solid var(--gold);
 }
 
 .section-header {
@@ -1080,9 +1033,9 @@ body.hero-animate .hero-actions { animation: staggerFadeUp 0.8s ease 1.15s both;
 
 .seal-badge-inline {
   padding: 1.15rem 1.25rem;
-  background: linear-gradient(135deg, #fffdf6, #f7eed6);
+  background: linear-gradient(135deg, #4b342b, #2d1f19);
   border: 1.5px solid var(--gold);
-  color: var(--gold-dark);
+  color: var(--gold-light);
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
@@ -1179,13 +1132,13 @@ body.hero-animate .hero-actions { animation: staggerFadeUp 0.8s ease 1.15s both;
   z-index: 2;
   padding: 3rem 1.5rem;
   text-align: center;
-  background: #fcf8ec;
+  background: #231712;
   border-top: 1.5px solid var(--gold);
 }
 
 .footer-ornament {
   margin-bottom: 0.75rem;
-  color: var(--gold-dark);
+  color: var(--gold);
 }
 
 .footer-crown-svg {
@@ -1195,7 +1148,7 @@ body.hero-animate .hero-actions { animation: staggerFadeUp 0.8s ease 1.15s both;
 
 .footer-title {
   font-family: 'Cinzel', serif;
-  color: var(--gold-dark);
+  color: var(--gold-light);
   font-size: 1.05rem;
   margin-bottom: 0.35rem;
 }
@@ -1203,13 +1156,12 @@ body.hero-animate .hero-actions { animation: staggerFadeUp 0.8s ease 1.15s both;
 .footer-sub {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 0.85rem;
-  color: var(--text-muted);
+  color: var(--text-light-muted);
 }
 
 .footer-sub a {
-  color: var(--gold-dark);
+  color: var(--gold-light);
   text-decoration: none;
-  font-weight: 600;
 }
 
 /* Lightbox */
