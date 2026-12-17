@@ -1,5 +1,5 @@
-// Royal Wedding Music Controller (from assets/musique.mp4)
-const royalAudio = new Audio('assets/musique.mp4');
+// Royal Wedding Music Controller (Jahman X-press - ÉTERNELLE)
+const royalAudio = new Audio('assets/musique.m4a');
 royalAudio.loop = true;
 royalAudio.preload = 'auto';
 let musicDesired = false;
@@ -246,7 +246,7 @@ let musicDesired = false;
   });
 })();
 
-// Twinkling Gold Dust & Royal Burst Particles
+// Romantic Hearts, Twinkling Gold Dust & Royal Burst Particles
 (function initParticles() {
   const canvas = document.getElementById('gold-particles');
   if (!canvas) return;
@@ -254,31 +254,48 @@ let musicDesired = false;
   let width = (canvas.width = window.innerWidth);
   let height = (canvas.height = window.innerHeight);
 
-  const particles = Array.from({ length: 82 }, () => ({
-    x: Math.random() * width,
-    y: Math.random() * height,
-    r: Math.random() * 2.2 + 0.7,
-    vy: Math.random() * 0.45 + 0.14,
-    vx: (Math.random() - 0.5) * 0.28,
-    alpha: Math.random() * 0.65 + 0.22,
-    phase: Math.random() * Math.PI * 2,
-    isPetal: Math.random() > 0.72,
-  }));
+  function drawHeart(x, y, size, color, rotation) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rotation);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, size * 0.35);
+    ctx.bezierCurveTo(-size * 0.5, -size * 0.35, -size * 1.2, size * 0.25, 0, size * 1.1);
+    ctx.bezierCurveTo(size * 1.2, size * 0.25, size * 0.5, -size * 0.35, 0, size * 0.35);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  const particles = Array.from({ length: 92 }, () => {
+    const typeRoll = Math.random();
+    return {
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.2 + 0.8,
+      vy: Math.random() * 0.5 + 0.16,
+      vx: (Math.random() - 0.5) * 0.32,
+      alpha: Math.random() * 0.65 + 0.24,
+      phase: Math.random() * Math.PI * 2,
+      kind: typeRoll > 0.68 ? 'heart' : typeRoll > 0.42 ? 'petal' : 'star',
+    };
+  });
 
   const burst = [];
 
   window.triggerRoyalBurst = function () {
     const cx = width / 2;
     const cy = height / 2;
-    for (let i = 0; i < 45; i++) {
+    for (let i = 0; i < 55; i++) {
       const angle = Math.random() * Math.PI * 2;
-      const speed = Math.random() * 4.5 + 1.5;
+      const speed = Math.random() * 5 + 1.8;
       burst.push({
         x: cx,
         y: cy,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 1.2,
-        r: Math.random() * 2.5 + 1.2,
+        vy: Math.sin(angle) * speed - 1.4,
+        r: Math.random() * 4 + 2.5,
+        isHeart: Math.random() > 0.35,
         life: 1,
       });
     }
@@ -293,27 +310,31 @@ let musicDesired = false;
     ctx.clearRect(0, 0, width, height);
     for (const p of particles) {
       p.y -= p.vy;
-      p.x += p.vx;
+      p.x += p.vx + Math.sin(p.phase) * 0.14;
       p.phase += 0.03;
-      if (p.y < -5) {
-        p.y = height + 5;
+      if (p.y < -14) {
+        p.y = height + 14;
         p.x = Math.random() * width;
       }
-      const twinkle = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
-      ctx.save();
-      ctx.fillStyle = `rgba(247, 230, 162, ${twinkle.toFixed(3)})`;
-      if (p.isPetal) {
+      const twinkle = p.alpha * (0.68 + 0.32 * Math.sin(p.phase));
+      if (p.kind === 'heart') {
+        const color = `rgba(242, 166, 190, ${twinkle.toFixed(3)})`;
+        drawHeart(p.x, p.y, p.r * 2.6, color, Math.sin(p.phase) * 0.25);
+      } else if (p.kind === 'petal') {
+        ctx.save();
+        ctx.fillStyle = `rgba(255, 228, 158, ${twinkle.toFixed(3)})`;
         ctx.translate(p.x, p.y);
         ctx.rotate(p.phase * 0.6);
         ctx.beginPath();
         ctx.ellipse(0, 0, p.r * 1.9, p.r * 0.85, 0, 0, Math.PI * 2);
         ctx.fill();
+        ctx.restore();
       } else {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 234, 168, ${twinkle.toFixed(3)})`;
         ctx.fill();
       }
-      ctx.restore();
     }
 
     for (let i = burst.length - 1; i >= 0; i--) {
@@ -321,15 +342,19 @@ let musicDesired = false;
       b.x += b.vx;
       b.y += b.vy;
       b.vy += 0.05;
-      b.life -= 0.018;
+      b.life -= 0.015;
       if (b.life <= 0) {
         burst.splice(i, 1);
         continue;
       }
-      ctx.beginPath();
-      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(247, 230, 162, ${b.life.toFixed(3)})`;
-      ctx.fill();
+      if (b.isHeart) {
+        drawHeart(b.x, b.y, b.r * 1.8, `rgba(244, 164, 192, ${b.life.toFixed(3)})`, 0);
+      } else {
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r * 0.7, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 231, 163, ${b.life.toFixed(3)})`;
+        ctx.fill();
+      }
     }
 
     requestAnimationFrame(draw);

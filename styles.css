@@ -1,18 +1,19 @@
 :root {
-  --bg-royal: #2d1f19;
-  --bg-royal-deep: #3d2a22;
-  --bg-royal-mid: #4d362c;
-  --bg-ivory: #fcf8f0;
-  --bg-ivory-card: #fffdf9;
-  --gold-light: #ffe799;
-  --gold: #ebc044;
-  --gold-dark: #b8881e;
-  --text-dark: #33221a;
-  --text-muted: #6e574d;
-  --text-light: #fdf7eb;
-  --text-light-muted: #e6d7c3;
-  --border-gold: rgba(235, 192, 68, 0.58);
-  --shadow-royal: 0 24px 60px rgba(24, 15, 11, 0.42);
+  --bg-royal: #290713;
+  --bg-royal-deep: #3f0c1f;
+  --bg-royal-mid: #59122c;
+  --bg-ivory: #fff7f9;
+  --bg-ivory-card: #fffcfd;
+  --gold-light: #ffe7a3;
+  --gold: #eab949;
+  --gold-dark: #a67617;
+  --rose-accent: #e89bb2;
+  --text-dark: #33111c;
+  --text-muted: #754a58;
+  --text-light: #fff6f8;
+  --text-light-muted: #f2d5df;
+  --border-gold: rgba(234, 185, 73, 0.55);
+  --shadow-royal: 0 24px 60px rgba(24, 3, 10, 0.48);
 }
 
 *,
@@ -77,9 +78,9 @@ body.envelope-locked {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 38%, rgba(235, 192, 68, 0.28), transparent 58%),
-    radial-gradient(circle at 20% 80%, rgba(120, 86, 68, 0.35), transparent 55%),
-    linear-gradient(155deg, #241813 0%, #3d2a22 50%, #241813 100%);
+    radial-gradient(circle at 50% 38%, rgba(234, 185, 73, 0.25), transparent 58%),
+    radial-gradient(circle at 20% 80%, rgba(158, 32, 76, 0.42), transparent 55%),
+    linear-gradient(155deg, #21050f 0%, #440d21 50%, #21050f 100%);
 }
 
 .envelope-stage {
@@ -173,7 +174,7 @@ body.envelope-locked {
 .envelope-back {
   position: absolute;
   inset: 0;
-  background: linear-gradient(145deg, #4b342b, #2f1f19);
+  background: linear-gradient(145deg, #541028, #2b0714);
   border: 1.5px solid var(--gold-light);
   border-radius: 6px;
 }
@@ -270,19 +271,19 @@ body.envelope-locked {
 }
 
 .envelope-left {
-  background: linear-gradient(135deg, #543b31 0%, #3a2720 100%);
+  background: linear-gradient(135deg, #5f132e 0%, #3b0a1b 100%);
   clip-path: polygon(0 0, 52% 52%, 0 100%);
   border-left: 1.5px solid var(--gold);
 }
 
 .envelope-right {
-  background: linear-gradient(225deg, #543b31 0%, #3a2720 100%);
+  background: linear-gradient(225deg, #5f132e 0%, #3b0a1b 100%);
   clip-path: polygon(100% 0, 48% 52%, 100% 100%);
   border-right: 1.5px solid var(--gold);
 }
 
 .envelope-bottom {
-  background: linear-gradient(180deg, #473128 0%, #32211b 100%);
+  background: linear-gradient(180deg, #4f0f25 0%, #330817 100%);
   clip-path: polygon(0 100%, 50% 46%, 100% 100%);
   border-bottom: 1.5px solid var(--gold-light);
 }
@@ -298,7 +299,7 @@ body.envelope-locked {
   transform-origin: top center;
   transform-style: preserve-3d;
   transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-  background: linear-gradient(180deg, #5d4237 0%, #3d2a22 100%);
+  background: linear-gradient(180deg, #6b1634 0%, #420c1f 100%);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   border-top: 1.5px solid var(--gold-light);
 }
@@ -408,7 +409,7 @@ body.envelope-locked {
   left: 0;
   right: 0;
   z-index: 50;
-  background: rgba(45, 31, 25, 0.85);
+  background: rgba(41, 7, 19, 0.86);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-gold);
 }
@@ -484,9 +485,9 @@ body.envelope-locked {
   justify-content: center;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 20%, rgba(235, 192, 68, 0.28), transparent 55%),
-    radial-gradient(circle at 15% 85%, rgba(125, 89, 71, 0.35), transparent 52%),
-    linear-gradient(160deg, #271a15 0%, #443027 52%, #271a15 100%);
+    radial-gradient(circle at 50% 20%, rgba(234, 185, 73, 0.26), transparent 55%),
+    radial-gradient(circle at 15% 85%, rgba(168, 34, 82, 0.42), transparent 52%),
+    linear-gradient(160deg, #21050f 0%, #480e23 52%, #21050f 100%);
 }
 
 .hero-section::before {
@@ -495,7 +496,7 @@ body.envelope-locked {
   width: 680px;
   height: 680px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 224, 130, 0.2) 0%, transparent 65%);
+  background: radial-gradient(circle, rgba(255, 224, 145, 0.22) 0%, transparent 65%);
   animation: auraPulse 7s ease-in-out infinite;
   pointer-events: none;
 }
@@ -506,8 +507,8 @@ body.envelope-locked {
   width: 100%;
   padding: 2.5rem 2.25rem;
   border: 1.5px solid var(--gold);
-  background: rgba(45, 31, 25, 0.72);
-  box-shadow: var(--shadow-royal), 0 0 36px rgba(235, 192, 68, 0.14), inset 0 0 45px rgba(235, 192, 68, 0.1);
+  background: rgba(41, 7, 19, 0.72);
+  box-shadow: var(--shadow-royal), 0 0 38px rgba(234, 185, 73, 0.16), inset 0 0 45px rgba(234, 185, 73, 0.1);
   text-align: center;
 }
 
@@ -780,7 +781,7 @@ body.hero-animate .hero-actions { animation: staggerFadeUp 0.8s ease 1.15s both;
 .section-royal-dark {
   position: relative;
   z-index: 2;
-  background: linear-gradient(180deg, #2d1f19 0%, #443027 50%, #2d1f19 100%);
+  background: linear-gradient(180deg, #290713 0%, #440d21 50%, #290713 100%);
   color: var(--text-light);
   padding: 5.5rem 0;
   border-top: 1.5px solid var(--gold);
@@ -838,7 +839,23 @@ body.hero-animate .hero-actions { animation: staggerFadeUp 0.8s ease 1.15s both;
   margin: 0 auto;
 }
 
-/* Couple Gallery */
+.divider-heart {
+  width: 18px;
+  height: 18px;
+  color: var(--rose-accent);
+  animation: heartBeat 1.8s ease-in-out infinite;
+}
+
+.twin-hearts {
+  margin: 0.25rem 0 0.85rem;
+  color: #b84268;
+}
+
+.twin-hearts-svg {
+  width: 38px;
+  height: 26px;
+  animation: heartBeat 2.1s ease-in-out infinite;
+}
 .couple-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -856,7 +873,11 @@ body.hero-animate .hero-actions { animation: staggerFadeUp 0.8s ease 1.15s both;
 .royal-portrait {
   cursor: pointer;
   transition: transform 0.35s ease;
+  animation: photoCardFloat 5.5s ease-in-out infinite;
 }
+
+.royal-portrait:nth-child(2n) { animation-delay: 0.6s; }
+.royal-portrait:nth-child(3n) { animation-delay: 1.2s; }
 
 .portrait-frame {
   position: relative;
@@ -897,11 +918,17 @@ body.hero-animate .hero-actions { animation: staggerFadeUp 0.8s ease 1.15s both;
   object-fit: cover;
   object-position: center top;
   display: block;
-  transition: transform 0.55s ease;
+  transition: transform 0.65s ease;
+  animation: photoKenBurns 9s ease-in-out infinite alternate;
+}
+
+.royal-portrait:nth-child(2n) .portrait-frame img {
+  animation-delay: 1.5s;
 }
 
 .royal-portrait:hover .portrait-frame img {
-  transform: scale(1.03);
+  animation-play-state: paused;
+  transform: scale(1.08);
 }
 
 .portrait-overlay {
@@ -1063,7 +1090,7 @@ body.hero-animate .hero-actions { animation: staggerFadeUp 0.8s ease 1.15s both;
 
 .seal-badge-inline {
   padding: 1.15rem 1.25rem;
-  background: linear-gradient(135deg, #4b342b, #2d1f19);
+  background: linear-gradient(135deg, #541028, #2b0714);
   border: 1.5px solid var(--gold);
   color: var(--gold-light);
   display: flex;
@@ -1162,7 +1189,7 @@ body.hero-animate .hero-actions { animation: staggerFadeUp 0.8s ease 1.15s both;
   z-index: 2;
   padding: 3rem 1.5rem;
   text-align: center;
-  background: #231712;
+  background: #1f040e;
   border-top: 1.5px solid var(--gold);
 }
 
@@ -1319,6 +1346,24 @@ body.hero-animate .hero-actions { animation: staggerFadeUp 0.8s ease 1.15s both;
 @keyframes cdFloat {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.22); }
+  30% { transform: scale(0.98); }
+  45% { transform: scale(1.15); }
+  70% { transform: scale(1); }
+}
+
+@keyframes photoKenBurns {
+  0% { transform: scale(1) translateY(0); }
+  100% { transform: scale(1.06) translateY(-4px); }
+}
+
+@keyframes photoCardFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
 }
 
 /* Reveal Animation */
