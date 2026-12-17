@@ -1,3 +1,51 @@
+// Royal Wedding Music Controller (from assets/musique.mp4)
+const royalAudio = new Audio('assets/musique.mp4');
+royalAudio.loop = true;
+royalAudio.preload = 'auto';
+let musicDesired = false;
+
+(function initMusicControls() {
+  const toggleBtn = document.getElementById('music-toggle');
+  const label = toggleBtn ? toggleBtn.querySelector('.music-label') : null;
+
+  function syncUI() {
+    if (!toggleBtn) return;
+    const playing = !royalAudio.paused;
+    toggleBtn.classList.toggle('is-playing', playing);
+    if (label) {
+      label.textContent = playing ? 'Musique : On' : 'Musique : Off';
+    }
+  }
+
+  window.startRoyalMusic = function () {
+    musicDesired = true;
+    if (toggleBtn) toggleBtn.hidden = false;
+    royalAudio.play().then(syncUI).catch(syncUI);
+  };
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      if (royalAudio.paused) {
+        musicDesired = true;
+        royalAudio.play().then(syncUI).catch(syncUI);
+      } else {
+        musicDesired = false;
+        royalAudio.pause();
+        syncUI();
+      }
+    });
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      royalAudio.pause();
+      syncUI();
+    } else if (musicDesired) {
+      royalAudio.play().then(syncUI).catch(syncUI);
+    }
+  });
+})();
+
 // Royal Envelope Unfold & Open Interaction
 (function initRoyalEnvelope() {
   const gate = document.getElementById('envelope-gate');
@@ -12,6 +60,9 @@
     if (opened) return;
     opened = true;
 
+    if (typeof window.startRoyalMusic === 'function') {
+      window.startRoyalMusic();
+    }
     envelope.classList.add('is-opening');
     if (typeof window.triggerRoyalBurst === 'function') {
       window.triggerRoyalBurst();
@@ -120,18 +171,25 @@
   });
 })();
 
-// Lightbox for Couple Portraits
+// Lightbox for Couple Portraits with Prev/Next Navigation
 (function initLightbox() {
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const closeBtn = document.querySelector('.lightbox-close');
+  const prevBtn = document.querySelector('.lightbox-prev');
+  const nextBtn = document.querySelector('.lightbox-next');
+  const cards = Array.from(document.querySelectorAll('[data-lightbox]'));
+  let currentIndex = 0;
 
-  document.querySelectorAll('[data-lightbox]').forEach((card) => {
-    card.addEventListener('click', () => {
-      const src = card.getAttribute('data-lightbox');
-      lightboxImg.src = src;
-      lightbox.hidden = false;
-    });
+  function showAt(index) {
+    if (!cards.length) return;
+    currentIndex = (index + cards.length) % cards.length;
+    lightboxImg.src = cards[currentIndex].getAttribute('data-lightbox');
+    lightbox.hidden = false;
+  }
+
+  cards.forEach((card, idx) => {
+    card.addEventListener('click', () => showAt(idx));
   });
 
   function close() {
@@ -140,11 +198,17 @@
   }
 
   closeBtn.addEventListener('click', close);
+  if (prevBtn) prevBtn.addEventListener('click', () => showAt(currentIndex - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => showAt(currentIndex + 1));
+
   lightbox.addEventListener('click', (e) => {
     if (e.target === lightbox) close();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !lightbox.hidden) close();
+    if (lightbox.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') showAt(currentIndex - 1);
+    if (e.key === 'ArrowRight') showAt(currentIndex + 1);
   });
 })();
 
@@ -190,14 +254,15 @@
   let width = (canvas.width = window.innerWidth);
   let height = (canvas.height = window.innerHeight);
 
-  const particles = Array.from({ length: 58 }, () => ({
+  const particles = Array.from({ length: 82 }, () => ({
     x: Math.random() * width,
     y: Math.random() * height,
-    r: Math.random() * 2 + 0.6,
-    vy: Math.random() * 0.4 + 0.12,
-    vx: (Math.random() - 0.5) * 0.22,
-    alpha: Math.random() * 0.6 + 0.2,
+    r: Math.random() * 2.2 + 0.7,
+    vy: Math.random() * 0.45 + 0.14,
+    vx: (Math.random() - 0.5) * 0.28,
+    alpha: Math.random() * 0.65 + 0.22,
     phase: Math.random() * Math.PI * 2,
+    isPetal: Math.random() > 0.72,
   }));
 
   const burst = [];
@@ -235,10 +300,20 @@
         p.x = Math.random() * width;
       }
       const twinkle = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.save();
       ctx.fillStyle = `rgba(247, 230, 162, ${twinkle.toFixed(3)})`;
-      ctx.fill();
+      if (p.isPetal) {
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.phase * 0.6);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r * 1.9, p.r * 0.85, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
     }
 
     for (let i = burst.length - 1; i >= 0; i--) {

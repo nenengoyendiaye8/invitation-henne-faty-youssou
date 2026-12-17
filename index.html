@@ -205,33 +205,54 @@
           </p>
         </div>
 
-        <div class="couple-grid">
-          <figure class="royal-portrait reveal" data-lightbox="assets/couple-1.jpg">
+        <div class="couple-grid couple-grid-gallery">
+          <figure class="royal-portrait reveal" data-lightbox="assets/photo-1.jpg">
             <div class="portrait-frame">
-              <img src="assets/couple-1.jpg" alt="Portrait royal du couple en soirée" loading="lazy" />
-              <div class="portrait-overlay">
-                <span>Agrandir le portrait</span>
-              </div>
+              <img src="assets/photo-1.jpg" alt="Faty et Youssou — Portrait 1" loading="lazy" />
+              <div class="portrait-overlay"><span>Agrandir</span></div>
             </div>
-            <figcaption class="portrait-caption">
-              <span class="caption-line"></span>
-              <span>Éclat &amp; Complicité</span>
-              <span class="caption-line"></span>
-            </figcaption>
           </figure>
-
-          <figure class="royal-portrait reveal" data-lightbox="assets/couple-2.jpg">
+          <figure class="royal-portrait reveal" data-lightbox="assets/photo-2.jpg">
             <div class="portrait-frame">
-              <img src="assets/couple-2.jpg" alt="Portrait du couple sous le soleil" loading="lazy" />
-              <div class="portrait-overlay">
-                <span>Agrandir le portrait</span>
-              </div>
+              <img src="assets/photo-2.jpg" alt="Faty et Youssou — Portrait 2" loading="lazy" />
+              <div class="portrait-overlay"><span>Agrandir</span></div>
             </div>
-            <figcaption class="portrait-caption">
-              <span class="caption-line"></span>
-              <span>Ensemble pour la vie</span>
-              <span class="caption-line"></span>
-            </figcaption>
+          </figure>
+          <figure class="royal-portrait reveal" data-lightbox="assets/photo-3.jpg">
+            <div class="portrait-frame">
+              <img src="assets/photo-3.jpg" alt="Faty et Youssou — Portrait 3" loading="lazy" />
+              <div class="portrait-overlay"><span>Agrandir</span></div>
+            </div>
+          </figure>
+          <figure class="royal-portrait reveal" data-lightbox="assets/photo-4.jpg">
+            <div class="portrait-frame">
+              <img src="assets/photo-4.jpg" alt="Faty et Youssou — Portrait 4" loading="lazy" />
+              <div class="portrait-overlay"><span>Agrandir</span></div>
+            </div>
+          </figure>
+          <figure class="royal-portrait reveal" data-lightbox="assets/photo-5.jpg">
+            <div class="portrait-frame">
+              <img src="assets/photo-5.jpg" alt="Faty et Youssou — Portrait 5" loading="lazy" />
+              <div class="portrait-overlay"><span>Agrandir</span></div>
+            </div>
+          </figure>
+          <figure class="royal-portrait reveal" data-lightbox="assets/photo-6.jpg">
+            <div class="portrait-frame">
+              <img src="assets/photo-6.jpg" alt="Faty et Youssou — Portrait 6" loading="lazy" />
+              <div class="portrait-overlay"><span>Agrandir</span></div>
+            </div>
+          </figure>
+          <figure class="royal-portrait reveal" data-lightbox="assets/photo-7.jpg">
+            <div class="portrait-frame">
+              <img src="assets/photo-7.jpg" alt="Faty et Youssou — Portrait 7" loading="lazy" />
+              <div class="portrait-overlay"><span>Agrandir</span></div>
+            </div>
+          </figure>
+          <figure class="royal-portrait reveal" data-lightbox="assets/photo-8.jpg">
+            <div class="portrait-frame">
+              <img src="assets/photo-8.jpg" alt="Faty et Youssou — Portrait 8" loading="lazy" />
+              <div class="portrait-overlay"><span>Agrandir</span></div>
+            </div>
           </figure>
         </div>
       </div>
@@ -385,10 +406,20 @@
     </div>
   </footer>
 
+  <!-- Floating Royal Music Controller -->
+  <button type="button" id="music-toggle" class="music-toggle" aria-label="Activer ou couper la musique" hidden>
+    <span class="eq-bars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </span>
+    <span class="music-label">Musique</span>
+  </button>
+
   <!-- Lightbox Modal -->
   <div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog" aria-label="Aperçu de la photo">
     <button type="button" class="lightbox-close" aria-label="Fermer">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" aria-label="Photo précédente">&#8249;</button>
     <img id="lightbox-img" src="" alt="Photo des mariés en grand format" />
+    <button type="button" class="lightbox-nav lightbox-next" aria-label="Photo suivante">&#8250;</button>
   </div>
 
   <script src="script.js"></script>
